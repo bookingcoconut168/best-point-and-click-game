@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pip and the Sleeping Clock — a point and click tale</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Pip and the Sleeping Clock, a point and click game">
+  <canvas id="scene" width="1280" height="640" aria-label="Painted scene: Pip's cottage garden at dusk, under the sleeping clock tower"></canvas>
+
+  <div id="title-card">
+    <h1>Pip and the Sleeping Clock</h1>
+    <p id="objective">Wake the village clock before the lantern festival.</p>
+  </div>
+
+  <!-- Hotspots: real buttons over the painted scene, so every click target is visible, focusable and usable. -->
+  <button class="hotspot" id="hotspot-door" data-hotspot="door" style="left:27.5%; top:47%; width:9%; height:26%" aria-label="Cottage door"></button>
+  <button class="hotspot" id="hotspot-clock" data-hotspot="clock" style="left:72%; top:6%; width:13%; height:38%" aria-label="Clock tower"></button>
+  <button class="hotspot" id="hotspot-magpie" data-hotspot="magpie" style="left:60%; top:56%; width:7%; height:14%" aria-label="Marla the magpie"></button>
+  <button class="hotspot" id="hotspot-pot" data-hotspot="pot" style="left:38.5%; top:66%; width:6%; height:12%" aria-label="Flowerpot by the door"></button>
+
+  <div id="cursor-label" hidden></div>
+  <div id="toast" hidden></div>
+
+  <section id="panel">
+    <div id="dialogue">
+      <span id="speaker">Pip</span>
+      <p id="line">The village clock stopped at dusk, and the lantern festival starts at midnight. Three things stand between me and a working clock: a locked door, dry gears, and a missing crank.</p>
+    </div>
+    <div id="inventory" aria-label="Inventory">
+      <span id="inventory-title">Satchel</span>
+      <button class="slot" id="slot-key" data-item="key" aria-label="Brass Key">
+        <svg class="item-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4.5" fill="none" stroke="#d9a441" stroke-width="2.4"/><path d="M11.5 11.5 L20 20 M16.5 16.5 l2.5-2.5 M19 19 l2.5-2.5" stroke="#d9a441" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><span class="item-name">Brass Key</span>
+      </button>
+      <button class="slot" id="slot-oil" data-item="oil" aria-label="Oil Can">
+        <svg class="item-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 h9 v11 a1 1 0 0 1 -1 1 H5 a1 1 0 0 1 -1 -1 z" fill="#c98a3d"/><path d="M13 10 l6 -5 2 2 -6 5 z" fill="#8a5a1d"/><path d="M6 4 h5 v5 H6 z" fill="#e8b25a"/></svg><span class="item-name">Oil Can</span>
+      </button>
+      <button class="slot empty" id="slot-crank" data-item="crank" aria-label="Winding Crank" hidden>
+        <svg class="item-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="#d9a441" stroke-width="2.2"/><path d="M12 2.5 v4 M12 17.5 v4 M2.5 12 h4 M17.5 12 h4 M5 5 l2.8 2.8 M16.2 16.2 L19 19 M19 5 l-2.8 2.8 M7.8 16.2 L5 19" stroke="#d9a441" stroke-width="2.2" stroke-linecap="round"/></svg><span class="item-name">Winding Crank</span>
+      </button>
+    </div>
+  </section>
+
+  <div id="banner" hidden>
+    <h2>The lanterns bloom &mdash; the festival begins!</h2>
+    <p>Pip wound the sleeping clock, and the whole village woke up glowing.</p>
+    <button id="again">Play again</button>
+  </div>
+
+  <p id="hint" hidden>Click a glowing spot to look, talk, or use what you carry. Click an item in your satchel, then a spot, to use it there.</p>
+</main>
+<script type="module" src="game.js"></script>
+</body>
+</html>
